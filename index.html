@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1013">
+<title>GPS-taksamittari</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@500;600&display=swap">
+<style>
+  :root {
+    --bg: #0d1013;
+    --panel: #161b20;
+    --line: #272f37;
+    --fg: #e9e5da;
+    --muted: #8d969e;
+    --amber: #ffb000;
+    --ok: #5fd08a;
+    --warn: #ff7a59;
+    --font-digits: "Share Tech Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --font-label: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.4;
+    min-height: 100vh;
+    padding-block: max(14px, env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-bottom, 0px));
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wrap { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  .label {
+    font-family: var(--font-label);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .gps { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--muted); flex: none; }
+  .dot.ok { background: var(--ok); }
+  .dot.weak { background: var(--amber); }
+  .dot.bad { background: var(--warn); }
+  #gpsText { font-size: 0.9rem; color: var(--muted); overflow-wrap: anywhere; }
+  #state { font-family: var(--font-label); letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.85rem; color: var(--amber); white-space: nowrap; }
+
+  .display {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 16px 14px;
+    text-align: right;
+  }
+  .fare {
+    font-family: var(--font-digits);
+    font-variant-numeric: tabular-nums;
+    color: var(--amber);
+    font-size: clamp(3.2rem, 17vw, 5.2rem);
+    line-height: 1;
+    margin-top: 6px;
+    text-shadow: 0 0 18px rgba(255, 176, 0, 0.25);
+    overflow-wrap: anywhere;
+  }
+  .fare small { font-size: 0.45em; margin-left: 0.15em; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 10px 8px; min-width: 0; }
+  .stat .v { font-family: var(--font-digits); font-variant-numeric: tabular-nums; font-size: 1.5rem; margin-top: 2px; white-space: nowrap; }
+  .stat .u { font-size: 0.75rem; color: var(--muted); margin-left: 3px; }
+
+  .break { border-top: 1px solid var(--line); padding-top: 10px; }
+  .break dl { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 0.92rem; }
+  .break dt { color: var(--muted); }
+  .break dd { margin: 0; font-family: var(--font-digits); font-variant-numeric: tabular-nums; text-align: right; }
+
+  .buttons { display: grid; grid-template-
